@@ -1,0 +1,51 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block title %}Entrar | Gestão do Posto de Saúde{% endblock %}
+{% block bodyclass %}login{% endblock %}
+{% block nav-global %}{% endblock %}
+{% block content %}
+<main class="clinic-login">
+    <section class="clinic-login-card" aria-labelledby="login-title">
+        <p class="clinic-eyebrow">Área administrativa</p>
+        <h1 id="login-title">Acesse sua conta</h1>
+        <p class="clinic-login-copy">Entre com suas credenciais de gerente.</p>
+
+        {% if form.errors %}
+        <div class="clinic-login-error" role="alert">
+            Usuário ou senha inválidos. Verifique suas credenciais e tente novamente.
+        </div>
+        <script>
+            window.addEventListener("DOMContentLoaded", function () {
+                window.alert("Usuário ou senha inválidos. Verifique suas credenciais e tente novamente.");
+            });
+        </script>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+        <p class="clinic-login-error" role="alert">
+            Esta conta não tem permissão para acessar o painel de gerenciamento.
+        </p>
+        {% endif %}
+
+        <form action="{{ app_path }}" method="post" id="login-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="clinic-form-row">
+                <label for="{{ form.username.id_for_label }}">Usuário</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="clinic-form-row">
+                <label for="{{ form.password.id_for_label }}">Senha</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button type="submit" class="clinic-submit">Entrar no painel</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,166 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1f6f5">
+    <title>Portal da clínica | Posto de Saúde</title>
+    <link rel="stylesheet" href="{% static 'api/portal.css' %}?v=3">
+    <script src="{% static 'api/portal.js' %}?v=3" defer></script>
+</head>
+<body class="portal-body">
+    <div class="portal-shell" id="portal-app" data-api-base="/api/">
+        <header class="portal-header">
+            <a class="portal-brand" href="/portal/">
+                <span class="portal-brand-mark" aria-hidden="true">+</span>
+                <span>Posto de Saúde<small>Gestão clínica</small></span>
+            </a>
+            <div class="portal-account" id="portal-account" hidden>
+                <div class="portal-account-copy">
+                    <strong id="account-name"></strong>
+                    <span id="account-role"></span>
+                </div>
+                <button class="button button-outline" id="logout-button" type="button">
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <main class="portal-main">
+            <section class="login-card" id="login-view" aria-labelledby="login-title">
+                <p class="eyebrow">Acesso seguro</p>
+                <h1 id="login-title">Entre no portal</h1>
+                <p class="muted">
+                    Use sua conta do sistema. As opções e os dados exibidos dependem
+                    do seu papel de acesso.
+                </p>
+                <form id="login-form">
+                    <label class="form-field">
+                        <span>Usuário</span>
+                        <input
+                            autocomplete="username"
+                            maxlength="150"
+                            name="username"
+                            required
+                            type="text"
+                        >
+                    </label>
+                    <label class="form-field">
+                        <span>Senha</span>
+                        <input
+                            autocomplete="current-password"
+                            maxlength="128"
+                            name="password"
+                            required
+                            type="password"
+                        >
+                    </label>
+                    <p class="form-message" id="login-message" role="alert" hidden></p>
+                    <button class="button button-primary button-wide" type="submit">
+                        Entrar
+                    </button>
+                </form>
+                <a class="subtle-link" href="/api/">Acessar a API navegável</a>
+            </section>
+
+            <section class="workspace" id="workspace" hidden>
+                <div class="workspace-heading">
+                    <div>
+                        <p class="eyebrow">Área de trabalho</p>
+                        <h1 id="workspace-title">Visão geral</h1>
+                    </div>
+                    <a class="subtle-link" href="/api/">API</a>
+                </div>
+                <div class="workspace-layout">
+                    <aside class="workspace-sidebar">
+                        <p class="sidebar-label">Menu</p>
+                        <nav aria-label="Recursos" id="resource-nav"></nav>
+                        <a class="sidebar-admin-link" href="/admin/" id="admin-link" hidden>
+                            Administração de contas
+                        </a>
+                    </aside>
+                    <section class="workspace-content">
+                        <p class="portal-message" id="portal-message" role="status" hidden></p>
+                        <section class="overview-card" id="overview-view">
+                            <h2>Bem-vindo(a), <span id="overview-name"></span></h2>
+                            <p class="muted" id="overview-copy"></p>
+                            <div class="overview-grid" id="overview-grid"></div>
+                        </section>
+                        <section class="resource-panel" id="resource-view" hidden>
+                            <div class="resource-heading">
+                                <div>
+                                    <h2 id="resource-title"></h2>
+                                    <p class="muted" id="resource-description"></p>
+                                </div>
+                                <button
+                                    class="button button-primary"
+                                    id="create-button"
+                                    type="button"
+                                    hidden
+                                >
+                                    Novo registro
+                                </button>
+                            </div>
+                            <div class="table-tools">
+                                <label class="search-field">
+                                    <span class="visually-hidden">Filtrar registros</span>
+                                    <input id="table-search" placeholder="Filtrar esta página" type="search">
+                                </label>
+                                <span class="muted" id="record-count"></span>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead id="table-head"></thead>
+                                    <tbody id="table-body"></tbody>
+                                </table>
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="button button-outline" id="previous-page" type="button" disabled>
+                                    Anterior
+                                </button>
+                                <button class="button button-outline" id="next-page" type="button" disabled>
+                                    Próxima
+                                </button>
+                            </div>
+                        </section>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <div class="modal-backdrop" id="record-modal" hidden>
+            <section
+                aria-labelledby="modal-title"
+                aria-modal="true"
+                class="modal-card"
+                role="dialog"
+            >
+                <div class="modal-heading">
+                    <div>
+                        <p class="eyebrow">Cadastro</p>
+                        <h2 id="modal-title"></h2>
+                    </div>
+                    <button class="icon-button" id="close-modal" type="button" aria-label="Fechar">
+                        ×
+                    </button>
+                </div>
+                <form id="record-form">
+                    <div class="record-fields" id="record-fields"></div>
+                    <p class="form-message" id="record-message" role="alert" hidden></p>
+                    <div class="modal-actions">
+                        <button class="button button-outline" id="cancel-modal" type="button">
+                            Cancelar
+                        </button>
+                        <button class="button button-primary" id="save-record" type="submit">
+                            Salvar
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <footer class="portal-footer">
+            Informações protegidas. Use somente os dados necessários ao atendimento.
+        </footer>
+    </div>
+</body>
+</html>

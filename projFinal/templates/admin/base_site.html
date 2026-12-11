@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | Gestão do Posto de Saúde{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'api/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Posto de Saúde</a></h1>
+{% endblock %}
+
+{% block nav-global %}
+<div class="clinic-topline">Sistema de acompanhamento de pacientes</div>
+{% endblock %}

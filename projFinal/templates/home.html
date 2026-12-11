@@ -1,0 +1,120 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f1f6f5">
+    <title>Posto de Saúde | Acompanhamento de pacientes</title>
+    <link rel="stylesheet" href="{% static 'api/home.css' %}?v=1">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="site-brand" href="/" aria-label="Posto de Saúde, página inicial">
+                <span class="site-mark" aria-hidden="true">+</span>
+                <span>Posto de Saúde<small>Gestão clínica</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação principal">
+                <a href="#recursos">Recursos</a>
+                <a href="/api/">API</a>
+            </nav>
+            <a class="button button-primary header-action" href="/portal/">
+                Acessar sistema
+            </a>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Sistema de gestão clínica</p>
+                    <h1>Cuidado organizado.<br>Atendimento conectado.</h1>
+                    <p class="hero-description">
+                        Acompanhe pacientes, organize agendas e mantenha os registros
+                        clínicos e administrativos do posto em um só lugar.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="/portal/">
+                            Entrar no aplicativo
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a class="button button-secondary" href="/api/">
+                            Explorar a API
+                        </a>
+                    </div>
+                    <p class="privacy-note">
+                        O acesso aos dados exige autenticação e permissões adequadas.
+                    </p>
+                </div>
+
+                <aside class="preview-card" aria-label="Áreas do sistema">
+                    <div class="preview-heading">
+                        <div>
+                            <span class="preview-kicker">Área de trabalho</span>
+                            <h2>Um sistema, vários fluxos</h2>
+                        </div>
+                        <span class="status-mark" aria-hidden="true">+</span>
+                    </div>
+                    <a class="preview-row" href="/portal/">
+                        <span class="row-number">01</span>
+                        <span class="row-copy">
+                            <strong>Pacientes</strong>
+                            <small>Cadastros e acompanhamento</small>
+                        </span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="preview-row" href="/portal/">
+                        <span class="row-number">02</span>
+                        <span class="row-copy">
+                            <strong>Agenda</strong>
+                            <small>Consultas e horários</small>
+                        </span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="preview-row" href="/portal/">
+                        <span class="row-number">03</span>
+                        <span class="row-copy">
+                            <strong>Registros clínicos</strong>
+                            <small>Exames e receitas médicas</small>
+                        </span>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <div class="preview-foot">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Acesso controlado por perfil
+                    </div>
+                </aside>
+            </section>
+
+            <section class="feature-section" id="recursos">
+                <div class="section-heading">
+                    <p class="eyebrow">Feito para o atendimento</p>
+                    <h2>Informação no lugar certo</h2>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">01</span>
+                        <h3>Acompanhamento</h3>
+                        <p>Consulte os dados de pacientes permitidos para o seu perfil.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">02</span>
+                        <h3>Organização</h3>
+                        <p>Gerencie consultas, exames e registros em fluxos próprios.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon" aria-hidden="true">03</span>
+                        <h3>Acesso responsável</h3>
+                        <p>As ações disponíveis respeitam as permissões da conta.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>Sistema de acompanhamento de pacientes · Posto de Saúde</span>
+            <a href="/admin/">Administração</a>
+        </footer>
+    </div>
+</body>
+</html>

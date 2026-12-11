@@ -1,0 +1,578 @@
+:root {
+    color-scheme: light dark;
+    --clinic-ink: #172a2a;
+    --clinic-muted: #607575;
+    --clinic-brand: #087f72;
+    --clinic-brand-dark: #06675d;
+    --clinic-canvas: #f3f7f6;
+    --clinic-line: #dce7e4;
+    --clinic-line-soft: #edf2f0;
+    --clinic-surface: #ffffff;
+    --clinic-surface-muted: #fbfdfc;
+    --clinic-soft: #eaf4f1;
+    --clinic-soft-strong: #e4f2ee;
+    --clinic-hover: #f5faf8;
+    --clinic-control: #ffffff;
+    --clinic-control-line: #cbd9d5;
+    --clinic-danger: #a62c35;
+    --clinic-danger-soft: #fff1f0;
+    --clinic-danger-line: #ffd1ce;
+    --clinic-radius: 14px;
+    --clinic-shadow: 0 12px 32px rgb(22 54 49 / 8%);
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --clinic-ink: #e5eeeb;
+    --clinic-muted: #adbfba;
+    --clinic-brand: #47c1ad;
+    --clinic-brand-dark: #70d4c3;
+    --clinic-canvas: #111a19;
+    --clinic-line: #344642;
+    --clinic-line-soft: #2a3935;
+    --clinic-surface: #1b2926;
+    --clinic-surface-muted: #202f2b;
+    --clinic-soft: #263b36;
+    --clinic-soft-strong: #2b443e;
+    --clinic-hover: #253832;
+    --clinic-control: #172320;
+    --clinic-control-line: #465b55;
+    --clinic-danger: #ff9a9e;
+    --clinic-danger-soft: #432a2b;
+    --clinic-danger-line: #704346;
+    --clinic-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+        color-scheme: dark;
+        --clinic-ink: #e5eeeb;
+        --clinic-muted: #adbfba;
+        --clinic-brand: #47c1ad;
+        --clinic-brand-dark: #70d4c3;
+        --clinic-canvas: #111a19;
+        --clinic-line: #344642;
+        --clinic-line-soft: #2a3935;
+        --clinic-surface: #1b2926;
+        --clinic-surface-muted: #202f2b;
+        --clinic-soft: #263b36;
+        --clinic-soft-strong: #2b443e;
+        --clinic-hover: #253832;
+        --clinic-control: #172320;
+        --clinic-control-line: #465b55;
+        --clinic-danger: #ff9a9e;
+        --clinic-danger-soft: #432a2b;
+        --clinic-danger-line: #704346;
+        --clinic-shadow: 0 12px 32px rgb(0 0 0 / 22%);
+    }
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--clinic-canvas);
+    color: var(--clinic-ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+a:link,
+a:visited {
+    color: var(--clinic-brand-dark);
+}
+
+a:hover {
+    color: var(--clinic-brand);
+}
+
+#header {
+    align-items: center;
+    background: var(--clinic-surface);
+    border-bottom: 1px solid var(--clinic-line);
+    box-shadow: 0 2px 12px rgb(22 54 49 / 4%);
+    color: var(--clinic-ink);
+    display: flex;
+    min-height: 70px;
+    padding: 12px 28px;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: var(--clinic-ink);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+#user-tools {
+    color: var(--clinic-muted);
+    font-size: 13px;
+}
+
+#user-tools a:link,
+#user-tools a:visited {
+    border-bottom: 0;
+    color: var(--clinic-brand-dark);
+    font-weight: 600;
+}
+
+.clinic-topline {
+    color: var(--clinic-muted);
+    font-size: 12px;
+    margin-left: 20px;
+}
+
+.breadcrumbs {
+    background: transparent;
+    color: var(--clinic-muted);
+    padding: 17px 30px 8px;
+}
+
+.breadcrumbs a {
+    color: var(--clinic-brand-dark);
+}
+
+#content {
+    padding: 18px 30px 36px;
+}
+
+#content h1,
+#content-main h1 {
+    color: var(--clinic-ink);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 0 0 20px;
+}
+
+#content-main,
+#content-related,
+#changelist,
+.module,
+.inline-group {
+    background: var(--clinic-surface);
+    border: 1px solid var(--clinic-line);
+    border-radius: var(--clinic-radius);
+    box-shadow: var(--clinic-shadow);
+    overflow: hidden;
+}
+
+#content-related {
+    padding: 16px;
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--clinic-soft);
+    color: var(--clinic-ink);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 16px;
+}
+
+#content-main .module caption,
+#content-main .module caption a:link,
+#content-main .module caption a:visited {
+    background: var(--clinic-soft);
+    color: var(--clinic-ink) !important;
+}
+
+#content-main .module table {
+    border-collapse: collapse;
+}
+
+.module table th,
+.module table td {
+    border-bottom: 1px solid var(--clinic-line-soft);
+    padding: 12px 16px;
+}
+
+.module table tr:last-child th,
+.module table tr:last-child td {
+    border-bottom: 0;
+}
+
+#nav-sidebar {
+    background: transparent;
+    border-right: 1px solid var(--clinic-line);
+}
+
+#nav-sidebar .current-app .section:link,
+#nav-sidebar .current-app .section:visited {
+    background: var(--clinic-soft-strong);
+    color: var(--clinic-brand-dark);
+}
+
+#nav-sidebar .current-model {
+    background: var(--clinic-hover);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+select,
+textarea,
+.vTextField {
+    background-color: var(--clinic-control);
+    border: 1px solid var(--clinic-control-line);
+    border-radius: 8px;
+    box-sizing: border-box;
+    color: var(--clinic-ink);
+    max-width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"] {
+    color-scheme: inherit;
+}
+
+select option,
+select optgroup {
+    background: var(--clinic-control);
+    color: var(--clinic-ink);
+}
+
+::placeholder {
+    color: var(--clinic-muted);
+    opacity: 0.8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--clinic-brand);
+    box-shadow: 0 0 0 3px rgb(8 127 114 / 13%);
+    outline: none;
+}
+
+.selector,
+.selector-available,
+.selector-chosen,
+.selector .selector-available h2,
+.selector .selector-chosen h2,
+.selector .selector-filter,
+.selector select,
+select[multiple],
+.select2-container .select2-selection,
+.select2-container .select2-results__options,
+.select2-container .select2-search__field {
+    background-color: var(--clinic-control);
+    border-color: var(--clinic-control-line);
+    color: var(--clinic-ink);
+}
+
+.selector .selector-available h2,
+.selector .selector-chosen h2 {
+    background: var(--clinic-soft);
+}
+
+.selector .selector-available select,
+.selector .selector-chosen select,
+select[multiple] {
+    min-height: 180px;
+}
+
+.selector .selector-filter input {
+    background: var(--clinic-control);
+    color: var(--clinic-ink);
+}
+
+.selector .selector-chooser li a {
+    filter: invert(0.35);
+}
+
+.calendarbox,
+.clockbox {
+    background: var(--clinic-surface);
+    border: 1px solid var(--clinic-line);
+    border-radius: 10px;
+    box-shadow: var(--clinic-shadow);
+    box-sizing: border-box;
+    color: var(--clinic-ink);
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+    width: min(340px, calc(100vw - 24px));
+}
+
+.calendarbox .calendar,
+.calendarbox .calendar table {
+    box-sizing: border-box;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.calendarbox .calendar td,
+.calendarbox .calendar th {
+    padding: 6px 3px;
+}
+
+.calendarbox .calendar caption,
+.clockbox h2 {
+    background: var(--clinic-soft);
+    color: var(--clinic-ink);
+}
+
+.calendarbox a,
+.clockbox a,
+.datetimeshortcuts a {
+    color: var(--clinic-brand-dark);
+}
+
+.datetimeshortcuts {
+    white-space: normal;
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+.button,
+a.button,
+.submit-row input {
+    background: var(--clinic-brand);
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-weight: 650;
+    padding: 10px 15px;
+    text-decoration: none;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.button:hover,
+a.button:hover,
+.submit-row input:hover {
+    background: var(--clinic-brand-dark);
+    color: white;
+}
+
+.submit-row {
+    background: var(--clinic-surface-muted);
+    border: 0;
+    padding: 15px 20px;
+}
+
+.object-tools a:link,
+.object-tools a:visited,
+a.addlink,
+a.changelink {
+    background-color: var(--clinic-brand);
+    background-image: none;
+    border-radius: 8px;
+    color: #fff !important;
+    padding: 7px 10px;
+}
+
+#changelist-filter {
+    background: var(--clinic-surface-muted);
+    border-left: 1px solid var(--clinic-line);
+}
+
+#changelist-filter h2 {
+    background: var(--clinic-soft);
+    color: var(--clinic-ink);
+}
+
+#changelist table thead th {
+    background: var(--clinic-surface-muted);
+    border-bottom: 1px solid var(--clinic-line);
+}
+
+#changelist table tbody tr:hover {
+    background: var(--clinic-hover);
+}
+
+.paginator,
+.submit-row,
+.form-row {
+    border-color: var(--clinic-line);
+}
+
+.messagelist li {
+    border-radius: 9px;
+    box-shadow: none;
+    margin: 0 0 8px;
+    padding: 12px 16px;
+}
+
+.errornote,
+.errorlist {
+    color: var(--clinic-danger);
+}
+
+body.login #header {
+    justify-content: center;
+}
+
+body.login #nav-sidebar,
+body.login #toggle-nav-sidebar,
+body.login #nav-sidebar-toggle,
+body.login button[aria-label="Alternar navegação"],
+body.login .breadcrumbs {
+    display: none !important;
+}
+
+body.login #content {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    max-width: none;
+    min-height: calc(100vh - 110px);
+    padding: 24px;
+}
+
+body.login #content > h1 {
+    display: none;
+}
+
+body.login .titles {
+    display: none !important;
+}
+
+body.login #content-main {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    float: none;
+    margin: 0 auto;
+    max-width: 520px;
+    width: 100%;
+}
+
+.clinic-login {
+    margin: 0 auto;
+    max-width: 460px;
+}
+
+.clinic-login-card {
+    background: var(--clinic-surface);
+    border: 1px solid var(--clinic-line);
+    border-radius: 18px;
+    box-shadow: var(--clinic-shadow);
+    padding: 34px;
+}
+
+.clinic-eyebrow {
+    color: var(--clinic-brand-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+}
+
+.clinic-login-card h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.clinic-login-copy {
+    color: var(--clinic-muted);
+    margin: 0 0 24px;
+}
+
+.clinic-form-row {
+    margin: 0 0 18px;
+}
+
+.clinic-form-row label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0 0 7px;
+}
+
+.clinic-form-row input {
+    width: 100%;
+}
+
+.clinic-submit {
+    margin-top: 6px;
+    min-height: 44px;
+    width: 100%;
+}
+
+.clinic-login-error {
+    background: var(--clinic-danger-soft);
+    border: 1px solid var(--clinic-danger-line);
+    border-radius: 9px;
+    color: var(--clinic-danger);
+    margin: 0 0 18px;
+    padding: 12px 14px;
+}
+
+@media (max-width: 760px) {
+    #header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 18px;
+    }
+
+    .clinic-topline {
+        margin-left: 0;
+    }
+
+    #content {
+        padding: 14px 16px 28px;
+    }
+
+    .breadcrumbs {
+        padding: 14px 16px 6px;
+    }
+
+    .selector {
+        display: block;
+        width: 100%;
+    }
+
+    .selector .selector-available,
+    .selector .selector-chosen {
+        float: none;
+        margin: 0 0 12px;
+        width: 100%;
+    }
+
+    .selector select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    #header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 18px;
+    }
+
+    .clinic-topline {
+        margin-left: 0;
+    }
+
+    #content {
+        padding: 16px;
+    }
+
+    .breadcrumbs {
+        padding-left: 16px;
+    }
+
+    .clinic-login-card {
+        padding: 24px;
+    }
+}
