@@ -1,8 +1,8 @@
-from django.db.models import ProtectedError
+from django.db.models import ProtectedError, Q
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import APIException, PermissionDenied
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, SAFE_METHODS
 from rest_framework.response import Response
 
 from .models import (
@@ -245,6 +245,12 @@ class ReceitaMedicaViewSet(viewsets.ModelViewSet):
         )
         user = self.request.user
         if user.role == User.Role.MEDICO:
+            if not user.pessoa_id:
+                return queryset.none()
+            if self.request.method in SAFE_METHODS:
+                return queryset.filter(
+                    paciente__medicos_responsaveis__pk=user.pessoa_id
+                ).distinct()
             return queryset.filter(medico_id=user.pessoa_id)
         if user.role == User.Role.ENFERMEIRO:
             return queryset.filter(
@@ -267,7 +273,14 @@ class ExameViewSet(viewsets.ModelViewSet):
         queryset = Exame.objects.select_related("solicitante", "paciente")
         user = self.request.user
         if user.role == User.Role.MEDICO:
-            return queryset.filter(solicitante_id=user.pessoa_id)
+            if not user.pessoa_id:
+                return queryset.none()
+            if self.request.method not in SAFE_METHODS:
+                return queryset.filter(solicitante_id=user.pessoa_id)
+            return queryset.filter(
+                Q(solicitante_id=user.pessoa_id)
+                | Q(paciente__medicos_responsaveis__pk=user.pessoa_id)
+            ).distinct()
         if user.role == User.Role.ENFERMEIRO:
             return queryset.filter(
                 paciente__enfermeiros_responsaveis__pk=user.pessoa_id

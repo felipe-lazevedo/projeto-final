@@ -301,6 +301,69 @@ class ClinicApiTests(APITestCase):
         self.assertEqual(Exame.objects.count(), 1)
         self.assertEqual(Acompanhante.objects.count(), 1)
 
+    def test_doctor_reads_patient_prescriptions_and_own_or_patient_exams(self):
+        other_doctor = Medico.objects.create(
+            nome_completo="Dra. Beatriz",
+            crm="67890",
+            uf_crm="DF",
+            especialidade="Pediatria",
+        )
+        other_patient = Paciente.objects.create(nome_completo="Paciente não atribuído")
+        ReceitaMedica.objects.create(
+            medico=other_doctor,
+            paciente=self.patient,
+            medicamentos="Prescrição do paciente atribuído",
+        )
+        ReceitaMedica.objects.create(
+            medico=self.doctor,
+            paciente=other_patient,
+            medicamentos="Prescrição de paciente não atribuído",
+        )
+        patient_exam = Exame.objects.create(
+            paciente=self.patient,
+            solicitante=other_doctor,
+            nome="Encaminhamento do paciente",
+        )
+        doctor_exam = Exame.objects.create(
+            paciente=other_patient,
+            solicitante=self.doctor,
+            nome="Encaminhamento do médico",
+        )
+        unrelated_exam = Exame.objects.create(
+            paciente=other_patient,
+            solicitante=other_doctor,
+            nome="Encaminhamento não relacionado",
+        )
+        self.authenticate(self.doctor_user)
+
+        prescriptions = self.client.get("/api/prescriptions/")
+        exams = self.client.get("/api/exams/")
+        prescription_update = self.client.patch(
+            f"/api/prescriptions/{prescriptions.data['results'][0]['id']}/",
+            {"orientacoes": "Alteração não autorizada"},
+            format="json",
+        )
+        patient_exam_update = self.client.patch(
+            f"/api/exams/{patient_exam.pk}/",
+            {"resultado": "Alteração não autorizada"},
+            format="json",
+        )
+
+        self.assertEqual(prescriptions.status_code, 200)
+        self.assertEqual(prescriptions.data["count"], 1)
+        self.assertEqual(prescriptions.data["results"][0]["paciente"], self.patient.pk)
+        self.assertEqual(exams.status_code, 200)
+        self.assertEqual(
+            {item["id"] for item in exams.data["results"]},
+            {patient_exam.pk, doctor_exam.pk},
+        )
+        self.assertNotIn(
+            unrelated_exam.pk,
+            {item["id"] for item in exams.data["results"]},
+        )
+        self.assertEqual(prescription_update.status_code, 404)
+        self.assertEqual(patient_exam_update.status_code, 404)
+
     def test_nurse_sees_only_assigned_patients_and_cannot_change_records(self):
         nurse = Enfermeiro.objects.create(
             nome_completo="Enfermeira Carla",
